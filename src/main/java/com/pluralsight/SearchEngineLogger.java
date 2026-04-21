@@ -27,7 +27,7 @@ public class SearchEngineLogger {
                     isDone = true;
                     writer.write(dtf.format(now) + " exit");
                 } else {
-                    writer.write(dtf.format(now) + " " + userInput);
+                    writer.write(dtf.format(now) + " search : " + userInput);
                 }
                 writer.newLine();
 
