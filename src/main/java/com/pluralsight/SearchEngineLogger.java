@@ -7,6 +7,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class SearchEngineLogger {
+    // Creates a log of all searches
     public static void main(String[] args) {
 
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -14,6 +15,7 @@ public class SearchEngineLogger {
         boolean isDone = false;
 
         try {
+            // Create a new 'logs.txt' file or append to existing
             BufferedWriter writer = new BufferedWriter(new FileWriter("logs.txt", true));
             writer.write(LocalDateTime.now().format(dtf) + " launch");
             writer.newLine();
@@ -33,10 +35,9 @@ public class SearchEngineLogger {
             writer.close();
 
         } catch (Exception e) {
-
             System.out.println("Error: " + e.getMessage());
         }
 
-
+        scanner.close();
     }
 }
