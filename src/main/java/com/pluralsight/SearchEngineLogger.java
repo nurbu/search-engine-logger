@@ -1,21 +1,42 @@
 package com.pluralsight;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Scanner;
 
 public class SearchEngineLogger {
     public static void main(String[] args) {
-        LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        System.out.println(dtf.format(now));
 
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        Scanner scanner = new Scanner(System.in);
         boolean isDone = false;
-        while (!isDone) {
-            try {
-                
-            } catch (Exception e) {
-                System.out.println("Error: " + e.getMessage());
+
+        try {
+            BufferedWriter writer = new BufferedWriter(new FileWriter("logs.txt", true));
+            writer.write(LocalDateTime.now().format(dtf) + " launch");
+            writer.newLine();
+            while (!isDone) {
+                LocalDateTime now = LocalDateTime.now();
+                System.out.println("Enter a search term (X to exit)");
+                String userInput = scanner.nextLine();
+                if (userInput.equals("X")) {
+                    isDone = true;
+                    writer.write(dtf.format(now) + " exit");
+                } else {
+                    writer.write(dtf.format(now) + " " + userInput);
+                }
+                writer.newLine();
+
             }
+            writer.close();
+
+        } catch (Exception e) {
+
+            System.out.println("Error: " + e.getMessage());
         }
+
+
     }
 }
